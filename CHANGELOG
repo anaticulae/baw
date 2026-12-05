@@ -1,6 +1,22 @@
 # CHANGELOG
 
 
+## v1.90.5 (2026-12-05)
+
+### Chores
+
+- **release**: Skip release in make file
+  ([`123f9db`](https://github.com/anaticulae/baw/commit/123f9dbbaf3a1b2f1dd22d94031a2a9b71a7b8cc))
+
+- **requirements**: Upgrade pyproject.toml
+  ([`6688b8f`](https://github.com/anaticulae/baw/commit/6688b8fe3b0b02cec0804e2af2a63ebe2a9be62d))
+
+### Deps
+
+- **dependabot**: Bump the all-dependencies group across 1 directory with 3 updates
+  ([`567a6f9`](https://github.com/anaticulae/baw/commit/567a6f91b569955b845a39b426b15829404cfc83))
+
+
 ## v1.90.4 (2026-11-13)
 
 ### Chores
