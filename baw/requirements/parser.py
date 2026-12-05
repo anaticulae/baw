@@ -130,10 +130,10 @@ def package_name(line) -> str | None:
     if not parsed:
         return None
     if parsed[0]:
-        for item in parsed[0].keys():
+        for item in parsed[0]:
             return item
     if parsed[1]:
-        for item in parsed[1].keys():
+        for item in parsed[1]:
             return item
     return None
 
