@@ -7,49 +7,109 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-FROM alpine:3.24.4
+
+FROM python:3.13-slim
 
 LABEL maintainer="Helmut Konrad Schewe <helmutus@outlook.com>"
 
-# ALPINE
-RUN apk add --no-cache \
-    git \
-    python3 \
-    py3-pip \
-    python3-dev
+# ==================================================
+# Build arguments
+# ==================================================
+ARG USERNAME=developer
+ARG USER_UID=1000
+ARG USER_GID=1000
 
-ENV BAW=/tmp/dev
+# ==================================================
+# Environment
+# ==================================================
+ENV BAW_HOME=/opt/baw \
+    BAW_TMP=/var/tmp/baw \
+    BAW_OUTPUT=/var/out \
+    PYLINTHOME=/var/cache/pylint \
+    VIRTUAL_ENV=/opt/venv \
+    HOME=/home/developer \
+    PATH="/opt/venv/bin:$PATH" \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1
 
-ENV PYLINTHOME=/tmp/pylint
+# ==================================================
+# Shell
+# ==================================================
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-COPY /baw/templates/.gitignore /var/install/.gitignore
-RUN git config --global --add core.excludesFile /var/install/.gitignore &&\
-    git config --global --add safe.directory /workspace
+# ==================================================
+# System dependencies
+# ==================================================
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        bash \
+        git \
+        curl \
+        ca-certificates \
+        build-essential \
+        pkg-config \
+    && rm -rf /var/lib/apt/lists/*
 
-# Create venv.
-RUN python -m venv /opt/venv
-# Use venv's pip explicitly
-ENV PATH="/opt/venv/bin:$PATH"
-RUN pip install --upgrade pip
+# ==================================================
+# Developer user
+# ==================================================
+RUN USER_UID="${USER_UID:-1000}" && \
+    USER_GID="${USER_GID:-1000}" && \
+    groupadd --gid "${USER_GID}" "${USERNAME}" && \
+    useradd \
+        --uid "${USER_UID}" \
+        --gid "${USER_GID}" \
+        --create-home \
+        --shell /bin/bash \
+        "${USERNAME}"
 
-WORKDIR /var/install
+# ==================================================
+# Python virtual environment
+# ==================================================
+RUN python -m venv "${VIRTUAL_ENV}" && \
+    pip install --upgrade pip
 
-COPY pyproject.toml README LICENSE .
+# ==================================================
+# Git configuration
+# ==================================================
+RUN git config --system --add safe.directory /workspace
 
-RUN pip install .[dev,doc]
-RUN pip install .
+# ==================================================
+# Application installation
+# ==================================================
+WORKDIR ${BAW_HOME}
 
-COPY . /var/install
+COPY . .
 
-RUN pip install . && baw --help
+RUN git config --system core.excludesFile \
+        "${BAW_HOME}/baw/templates/.gitignore" && \
+    pip install -e ".[dev,doc]" && \
+    baw --help
 
-RUN useradd -m -s /bin/bash developer
+# ==================================================
+# Runtime directories
+# ==================================================
+RUN mkdir -p \
+        /workspace \
+        "${BAW_TMP}" \
+        "${BAW_OUTPUT}" \
+        "${PYLINTHOME}" && \
+    chown -R "${USER_UID:-1000}:${USER_GID:-1000}" \
+        /workspace \
+        "${BAW_TMP}" \
+        "${BAW_OUTPUT}" \
+        "${PYLINTHOME}" \
+        "/home/${USERNAME}"
 
-WORKDIR /var/outdir
+# ==================================================
+# Runtime
+# ==================================================
+ENV HOME=/home/${USERNAME}
+
 WORKDIR /workspace
 
-RUN chown -R developer:developer /workspace
+USER ${USERNAME}
 
-USER developer
-
-ENTRYPOINT ["sh", "-c"]
+CMD ["/bin/bash"]
