@@ -43,7 +43,13 @@ COPY . /var/install
 
 RUN pip install . && baw --help
 
+RUN useradd -m -s /bin/bash developer
+
 WORKDIR /var/outdir
 WORKDIR /workspace
+
+RUN chown -R developer:developer /workspace
+
+USER developer
 
 ENTRYPOINT ["sh", "-c"]
