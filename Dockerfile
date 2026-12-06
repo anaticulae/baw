@@ -16,8 +16,8 @@ LABEL maintainer="Helmut Konrad Schewe <helmutus@outlook.com>"
 # Build arguments
 # ==================================================
 ARG USERNAME=developer
-ARG UID=1000
-ARG GID=1000
+ARG USER_UID=1000
+ARG USER_GID=1000
 
 # ==================================================
 # Environment
@@ -55,10 +55,12 @@ RUN apt-get update && \
 # ==================================================
 # Developer user
 # ==================================================
-RUN groupadd --gid "${GID}" "${USERNAME}" && \
+RUN USER_UID="${USER_UID:-1000}" && \
+    USER_GID="${USER_GID:-1000}" && \
+    groupadd --gid "${USER_GID}" "${USERNAME}" && \
     useradd \
-        --uid "${UID}" \
-        --gid "${GID}" \
+        --uid "${USER_UID}" \
+        --gid "${USER_GID}" \
         --create-home \
         --shell /bin/bash \
         "${USERNAME}"
@@ -94,16 +96,18 @@ RUN mkdir -p \
         "${BAW_TMP}" \
         "${BAW_OUTPUT}" \
         "${PYLINTHOME}" && \
-    chown -R "${UID}:${GID}" \
+    chown -R "${USER_UID:-1000}:${USER_GID:-1000}" \
         /workspace \
         "${BAW_TMP}" \
         "${BAW_OUTPUT}" \
         "${PYLINTHOME}" \
-        "${HOME}"
+        "/home/${USERNAME}"
 
 # ==================================================
 # Runtime
 # ==================================================
+ENV HOME=/home/${USERNAME}
+
 WORKDIR /workspace
 
 USER ${USERNAME}

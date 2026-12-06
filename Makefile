@@ -4,17 +4,22 @@ VERSION := $(shell git rev-parse --short HEAD 2>/dev/null || echo "latest")
 TAG := $(shell git describe --tags --always 2>/dev/null || echo "latest")
 CURDIR := $(CURDIR)
 
+USER_UID := $(shell id -u)
+USER_GID := $(shell id -g)
+
 NAME = baw
 IMAGE := $(NAME):$(VERSION)
+IMAGE_LATEST := ghcr.io/anaticulae/$(NAME):latest
 IMAGE_BASE := ghcr.io/anaticulae/$(IMAGE)
 IMAGE_PYTH_NAME := ghcr.io/anaticulae/$(IMAGE)-python
 
 docker-build:
 	docker build \
-		--build-arg UID="$(id -u)" \
-		--build-arg GID="$(id -g)" \
+		--build-arg USERNAME=developer \
+		--build-arg USER_UID=$(USER_UID) \
+		--build-arg USER_GID=$(USER_GID) \
 		-t $(IMAGE_BASE) \
-		-t baw-dev:latest \
+		-t $(IMAGE_LATEST) \
 		.
 
 docker-build-base:
@@ -37,31 +42,31 @@ docker-doctest: docker-build
 	docker run \
 		-v $(CURDIR):/workspace \
 		$(IMAGE_BASE) \
-		"baw test docs"
+		baw test docs
 
 docker-fasttest: docker-build
 	docker run \
 		-v $(CURDIR):/workspace \
 		$(IMAGE_BASE) \
-		"baw test fast"
+		baw test fast
 
 docker-longtest: docker-build
 	docker run \
 		-v $(CURDIR):/workspace \
 		$(IMAGE_BASE) \
-		"baw test long"
+		baw test long
 
 docker-alltest: docker-build
 	docker run \
 		-v $(CURDIR):/workspace \
 		$(IMAGE_BASE) \
-		"baw test all"
+		baw test all
 
 docker-lint: docker-build
 	docker run \
 		-v $(CURDIR):/workspace \
 		$(IMAGE_BASE) \
-		"baw lint all"
+		baw lint all
 
 docker-release: docker-build
 	@if git describe --exact-match --tags HEAD >/dev/null 2>&1; then \
