@@ -10,7 +10,12 @@ IMAGE_BASE := ghcr.io/anaticulae/$(IMAGE)
 IMAGE_PYTH_NAME := ghcr.io/anaticulae/$(IMAGE)-python
 
 docker-build:
-	docker build -t $(IMAGE_BASE) .
+	docker build \
+		--build-arg UID="$(id -u)" \
+		--build-arg GID="$(id -g)" \
+		-t $(IMAGE_BASE) \
+		-t baw-dev:latest \
+		.
 
 docker-build-base:
 	docker build -f env/base/Dockerfile -t $(IMAGE_BASE) .
