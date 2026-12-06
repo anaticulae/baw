@@ -30,31 +30,31 @@ docker-upload-python:
 
 docker-doctest: docker-build
 	docker run \
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		$(IMAGE_BASE) \
 		"baw test docs"
 
 docker-fasttest: docker-build
 	docker run \
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		$(IMAGE_BASE) \
 		"baw test fast"
 
 docker-longtest: docker-build
 	docker run \
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		$(IMAGE_BASE) \
 		"baw test long"
 
 docker-alltest: docker-build
 	docker run \
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		$(IMAGE_BASE) \
 		"baw test all"
 
 docker-lint: docker-build
 	docker run \
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		$(IMAGE_BASE) \
 		"baw lint all"
 
@@ -63,7 +63,7 @@ docker-release: docker-build
 		echo "Current commit is already tagged, skipping release."; \
 	else \
 		docker run \
-			-v $(CURDIR):/var/workdir \
+			-v $(CURDIR):/workspace \
 			-e GH_TOKEN \
 			$(IMAGE_BASE) \
 			"baw release --no_test --no_linter"; \

@@ -24,7 +24,7 @@ ENV PYLINTHOME=/tmp/pylint
 
 COPY /baw/templates/.gitignore /var/install/.gitignore
 RUN git config --global --add core.excludesFile /var/install/.gitignore &&\
-    git config --global --add safe.directory /var/workdir
+    git config --global --add safe.directory /workspace
 
 # Create venv.
 RUN python -m venv /opt/venv
@@ -44,6 +44,6 @@ COPY . /var/install
 RUN pip install . && baw --help
 
 WORKDIR /var/outdir
-WORKDIR /var/workdir
+WORKDIR /workspace
 
 ENTRYPOINT ["sh", "-c"]

@@ -103,4 +103,4 @@ def prepare_cmd(argv: list) -> str:
 
 def determine_volumes() -> str:
     # TODO: MOVE TO CONFIG OR SOMETHING ELSE
-    return '/var/workdir'
+    return '/workspace'

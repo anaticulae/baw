@@ -77,9 +77,9 @@ def select_cov(args):
     >>> select_cov(dict(cov=None))
     True
 
-    --cov=/var/workdir
-    >>> select_cov(dict(cov='/var/workdir'))
-    '/var/workdir'
+    --cov=/workspace
+    >>> select_cov(dict(cov='/workspace'))
+    '/workspace'
 
     >>> select_cov(dict(cov=NOT_SELECTED))
     False
@@ -87,7 +87,7 @@ def select_cov(args):
     if args['cov'] == NOT_SELECTED:
         return False
     if args['cov']:
-        # --cov=/var/workdir
+        # --cov=/workspace
         return args['cov']
     # --cov without data
     return True

@@ -147,7 +147,7 @@ def image_args() -> str:
     """
     result = os.environ.get(
         'BAW_PIPELINE_TEST_ARGS',
-        '-v $WORKSPACE:/var/workdir:ro',
+        '-v $WORKSPACE:/workspace:ro',
     )
     return result
 
