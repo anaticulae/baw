@@ -1,6 +1,39 @@
 # CHANGELOG
 
 
+## v1.91.0 (2026-12-07)
+
+### Chores
+
+- **docker**: Change workdir
+  ([`19668c7`](https://github.com/anaticulae/baw/commit/19668c7b83efed8cdc351ffd14c85759bd5f191d))
+
+- **docker**: Improve docker file
+  ([`38ed9aa`](https://github.com/anaticulae/baw/commit/38ed9aa39e804cffc3583271c2ab847ca196bce1))
+
+- **docker**: Reduce build context
+  ([`dd11592`](https://github.com/anaticulae/baw/commit/dd11592035c37f87e344c26b760269ad12564e2a))
+
+- **make**: Fix baw docker call
+  ([`a9dc3d8`](https://github.com/anaticulae/baw/commit/a9dc3d8455fc42b3f62cb0acb4dd9162af2a9377))
+
+- **requirements**: Upgrade pyproject.toml
+  ([`b73b310`](https://github.com/anaticulae/baw/commit/b73b3108d20c8ca0fbb5cc3ec02d04d71dbfe006))
+
+### Features
+
+- **docker**: Add developer as non root user
+  ([`98949c6`](https://github.com/anaticulae/baw/commit/98949c6d8043c9abf8a216f8aeab53ad794ab458))
+
+### Testing
+
+- **fix**: Make test runnable with immutable python location
+  ([`f065e43`](https://github.com/anaticulae/baw/commit/f065e436aa7245ab18a5a08ee49f71fa65d6a642))
+
+- **refactor**: Clarify code
+  ([`b9e0dca`](https://github.com/anaticulae/baw/commit/b9e0dca24eb7b90a7bbf8ed2df2784105e916bc3))
+
+
 ## v1.90.5 (2026-12-05)
 
 ### Chores
