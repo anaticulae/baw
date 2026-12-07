@@ -36,11 +36,13 @@ def test_init_license(project_example):
 @tests.hasbaw
 @tests.hasgit
 @tests.longrun
-@pytest.mark.usefixtures('testdir')
-def test_escaping_single_collon(monkeypatch):
+def test_escaping_single_collon(monkeypatch, testdir):
     """Generate project with ' in name and test install"""
     tests.baaw('init xcd "I\'ts magic"', monkeypatch)
-    tests.assert_run('pip install --editable .', cwd='.').__enter__()
+    tests.assert_run(
+        'pip install --editable .',
+        cwd=testdir.tmpdir,
+    ).__enter__()
 
 
 @pytest.mark.parametrize('cmd', [
