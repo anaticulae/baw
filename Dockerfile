@@ -10,7 +10,13 @@
 
 FROM python:3.13-slim
 
-LABEL maintainer="Helmut Konrad Schewe <helmutus@outlook.com>"
+ARG VERSION=dev
+
+LABEL org.opencontainers.image.title="baw" \
+      org.opencontainers.image.description="Automate the boring stuff and speed up development." \
+      org.opencontainers.image.authors="Helmut Konrad Schewe <helmutus@outlook.com>" \
+      org.opencontainers.image.version="${VERSION}" \
+      org.opencontainers.image.licenses="MIT"
 
 # ==================================================
 # Build arguments

@@ -18,6 +18,7 @@ docker-build:
 		--build-arg USERNAME=developer \
 		--build-arg USER_UID=$(USER_UID) \
 		--build-arg USER_GID=$(USER_GID) \
+		--build-arg VERSION=$(TAG) \
 		-t $(IMAGE_BASE) \
 		-t $(IMAGE_LATEST) \
 		.
