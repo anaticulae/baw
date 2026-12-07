@@ -76,5 +76,5 @@ docker-release: docker-build
 			-v $(CURDIR):/workspace \
 			-e GH_TOKEN \
 			$(IMAGE_BASE) \
-			"baw release --no_test --no_linter"; \
+			baw release --no_test --no_linter; \
 	fi
