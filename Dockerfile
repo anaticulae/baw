@@ -7,7 +7,6 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-
 FROM python:3.13-slim
 
 ARG VERSION=dev
