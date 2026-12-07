@@ -80,7 +80,7 @@ def requirements(root: str) -> str:
         path = utilo.join(root, item)
         if not os.path.exists(path):
             continue
-        result += f'COPY {item} /var/workdir/{item}{baw.NEWLINE}'
+        result += f'COPY {item} /workspace/{item}{baw.NEWLINE}'
     return result
 
 
@@ -111,9 +111,9 @@ def resources(root: str) -> str:
         if not os.path.exists(path):
             continue
         if os.path.isfile(path):
-            result += f'COPY {item} /var/workdir/{item}{baw.NEWLINE}'
+            result += f'COPY {item} /workspace/{item}{baw.NEWLINE}'
         else:
-            result += f'COPY {item}/ /var/workdir/{item}/{baw.NEWLINE}'
+            result += f'COPY {item}/ /workspace/{item}/{baw.NEWLINE}'
     result += GENERATE
     return result
 

@@ -35,8 +35,9 @@ def test_release_simple(simple, monkeypatch, capsys):
     baw.git_add(root, 'abc.txt')
     baw.git_commit(root, '.', 'feat(abc): feature is welcome')
     with monkeypatch.context():
+        # --no-install: Do not install packages into the immutable environment.
         # do not open ide
-        simple[0]('-v release --no_push')
+        simple[0]('-v release --no_push --no_install --no_sync')
     output = capsys.readouterr()
     # semantic release writes log to std-err
     assert MESSAGE in output.err
@@ -64,8 +65,9 @@ def test_release_non_python(testdir, monkeypatch, capsys):
     baw.git_add(root, 'abc.txt')
     baw.git_commit(root, '.', 'feat(abc): feature is welcome')
     with monkeypatch.context():
+        # --no-install: Do not install packages into the immutable environment.
         # do not open ide
-        cmd = '-v release --no_push'
+        cmd = '-v release --no_push --no_install --no_sync'
         tests.baaw(cmd, monkeypatch)
         # determine next version
         cmd = '-V'

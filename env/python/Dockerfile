@@ -23,7 +23,7 @@ ENV PYLINTHOME=/tmp/pylint
 
 COPY ../baw/templates/.gitignore /var/install/.gitignore
 RUN git config --global --add core.excludesFile /var/install/.gitignore &&\
-    git config --global --add safe.directory /var/workdir
+    git config --global --add safe.directory /workspace
 
 # Create venv
 RUN python -m venv /opt/venv && . /opt/venv/bin/activate
@@ -49,6 +49,6 @@ RUN pip install .\
 # remove baw app source code
 RUN rm -rf /var/install
 
-WORKDIR /var/workdir
+WORKDIR /workspace
 
 ENTRYPOINT ["sh"]

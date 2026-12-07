@@ -20,6 +20,6 @@ COPY . /var/install
 
 RUN pip install .
 
-WORKDIR /var/workdir
+WORKDIR /workspace
 
 ENTRYPOINT ["sh", "-c"]
