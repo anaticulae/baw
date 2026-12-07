@@ -1,6 +1,20 @@
 # CHANGELOG
 
 
+## v1.91.1 (2026-12-07)
+
+### Chores
+
+- **docker**: Add missing label
+  ([`c228936`](https://github.com/anaticulae/baw/commit/c22893699cdc0d7e42dc4173c20aa28502fe2fd2))
+
+- **make**: Delete container after execution
+  ([`55cee2a`](https://github.com/anaticulae/baw/commit/55cee2ad6bee8e5fd75a4e66f13bafa7850faf2b))
+
+- **make**: Format code
+  ([`be83a7a`](https://github.com/anaticulae/baw/commit/be83a7a8ce683999a0ad7775fbb912a4b985e0f6))
+
+
 ## v1.91.0 (2026-12-07)
 
 ### Chores
