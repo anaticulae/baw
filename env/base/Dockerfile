@@ -7,7 +7,7 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 LABEL maintainer="Helmut Konrad Schewe <helmutus@outlook.com>"
 
