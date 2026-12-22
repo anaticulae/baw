@@ -7,22 +7,21 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import os
+import utilo
 
 import baw
+import baw.cmd.release.config
 import baw.gix
 import baw.small.profile
 
 
 def test_commits():
-    ranges = list(range(5))
+    ranges = utilo.ranged_tuple(5)
     commits = baw.small.profile.commits(baw.ROOT, ranges=ranges)
     expected = (0,)
     if baw.gix.installed():
         expected = (3, 4, 5)
-        ci = os.environ.get('JENKINS_HOME', False) or os.environ.get(
-            'CI', False)
-        if ci:
+        if baw.cmd.release.config.is_ci():
             # reduced checkout may only check out a single version or may
             # a single non feature commit(0).
             # Skip testing result cause it is repository dependent.

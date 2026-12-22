@@ -57,7 +57,11 @@ def configpath(root: str):
 
 
 def is_ci() -> bool:
+    """\
+    >>> is_ci() in (True, False)
+    True
+    """
     # jenkins or github
-    ci = os.environ.get('JENKINS_HOME', False) or os.environ.get('CI', False)
-    result = bool(ci)
+    result = utilo.str2bool(os.environ.get('JENKINS_HOME', 'False'))
+    result |= utilo.str2bool(os.environ.get('CI', 'False'))
     return result
