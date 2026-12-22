@@ -370,7 +370,7 @@ def fork(
 
 def select_executor():
     # TODO: how to use multiprocessing with pytest, see pytest: 38.3.1
-    testrun = os.environ.get('PYTEST_PLUGINS', False)
+    testrun = utilo.str2bool(os.environ.get('PYTEST_PLUGINS', 'False'))
     executor = concurrent.futures.ProcessPoolExecutor
     if testrun:  # pragma:nocover
         executor = concurrent.futures.ThreadPoolExecutor
