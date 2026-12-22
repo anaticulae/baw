@@ -345,7 +345,12 @@ def sources(root: str) -> list:
     if failure:
         sys.exit(baw.FAILURE)
     # put project name to the front
-    source.insert(0, cfg['project']['short'])
+    short = cfg['project']['short']
+    if utilo.exists(utilo.join(root, short)):
+        source.insert(0, short)
+    else:
+        # TODO: DO NOT RUN UNIT TESTS IN NO PYTHON PROJECT?
+        utilo.debug(f'.baw: short folder does not exists: {short}')
     return source
 
 
