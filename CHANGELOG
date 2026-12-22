@@ -1,6 +1,24 @@
 # CHANGELOG
 
 
+## v1.91.2 (2026-12-22)
+
+### Bug Fixes
+
+- **config**: Skip short folder if not exists
+  ([`c16e3ba`](https://github.com/anaticulae/baw/commit/c16e3ba1afdd7bd034c64880795495727ced947c))
+
+### Deps
+
+- **dependabot**: Bump the all-dependencies group across 1 directory with 3 updates
+  ([`9236bd3`](https://github.com/anaticulae/baw/commit/9236bd340df1c98c6f3b8f427619e2ec252d4cad))
+
+### Refactoring
+
+- **linter**: Solve linter warnings
+  ([`82e8975`](https://github.com/anaticulae/baw/commit/82e8975e4b7eebebaa631f4547431c584cdb3593))
+
+
 ## v1.91.1 (2026-12-07)
 
 ### Chores
