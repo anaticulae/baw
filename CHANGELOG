@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v1.91.3 (2026-12-23)
+
+### Chores
+
+- **deps**: Bump alpine from 3.24.4 to 3.25.1 in /env/base
+  ([`50203cd`](https://github.com/anaticulae/baw/commit/50203cdb1e092cff3cd77346e8cd4db765a0fd1e))
+
+
 ## v1.91.2 (2026-12-22)
 
 ### Bug Fixes
